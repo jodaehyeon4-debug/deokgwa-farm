@@ -1,0 +1,1 @@
+await start({season:2,day:7,money:777});const s=await ev(()=>{G.till.farm['8,30']={n:1,w:0,c:'potato',g:1,st:1};G.npc.maru.p=400;G.map='forest';save();return JSON.stringify(G)});fs.writeFileSync('/tmp/old.json',s);

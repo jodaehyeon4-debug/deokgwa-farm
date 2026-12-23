@@ -1,0 +1,8 @@
+await start({season:1,day:3});await ev(()=>{give('t_rod',1,0,1);give('t_net',1,0,1);G.sel=6;G.q=12;enter('farm','pond',1);const [x,y]=facing();castRod(x,y);if(FI){FI.s='play';FI.k='megi';FI.p=.5;FI.bar=.3;FI.bv=0;FI.fy=.4;FI.ft=.5;FI.r=2}});await ev(()=>{for(let i=0;i<20;i++){if(FI)IN.hold=FI.fy>FI.bar+.15;step(.033)}IN.hold=0});await shot('k1');
+await ev(()=>{FI=null;for(const k in G.deb)delete G.deb[k];const O=G.put.farm;for(let x=23;x<47;x++)O[x+',19']={k:'fence'};for(let y=20;y<26;y++)O['35,'+y]={k:'path'};O['30,22']={k:'sprinkler'};O['33,21']={k:'scarecrow'};O['37,21']={k:'beehive',ready:1};O['39,21']={k:'composter',ready:1};O['41,21']={k:'chest',id:'home'};O['37,24']={k:'bench'};O['40,24']={k:'lantern'};O['43,24']={k:'flowerpot'};let i=0;for(let y=21;y<26;y++)for(let x=25;x<34;x++){const c=['sunflower','tomato','scallion','watermelon','corn'][y-21];if(!O[x+','+y])G.till.farm[x+','+y]={n:2,w:1,c,g:20,st:y%2?4:3}}G.min=1150;enter('farm',[35,24],0)});await run(2.4);await shot('k2');
+await ev(()=>{G.min=700;enter('farm',[31,26],2)});await run(.8);await ev(()=>{P.act=.14;P.actT=.28;P.actK='t_can'});await shot('k3');
+await ev(()=>{enter('campus',[91,23],2)});await run(1);await ev(()=>{doAct({t:'tramp'});});await run(.35);await shot('k4');
+await ev(()=>{P.tramp=null;P.lock=0;enter('school','sci',2)});await run(2.4);await shot('k5');
+await ev(()=>{G.scope.lettuce=1;openUI('scope',{sel:'lettuce',fo:.6})});await run(.3);await shot('k6');
+await ev(()=>{UI.length=0;enter('school',[30,16],2)});await run(2.4);await shot('k7');
+await ev(()=>{G.q=4;enter('farm','yard',0)});await run(2.4);await shot('k8');

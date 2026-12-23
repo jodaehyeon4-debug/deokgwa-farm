@@ -1,0 +1,7 @@
+console.log(await ev(()=>Object.keys(CRAFT).length));await start({money:5000});
+await ev(()=>{TAB='map';UI.length=0;openUI('menu')});await run(.1);await shot('q0');await ev(()=>{for(const k in ITEMS)G.col[k]=1;TAB='dex'});await run(.1);await ev(()=>{UI[0].g=5});await run(.1);await shot('q1');
+await ev(()=>{UI.length=0;G.min=700;openUI('shop',{who:'ttukttak',pg:1})});await run(.1);await shot('q2');
+// 굴: 실제 조작으로 내려가기
+await ev(()=>{UI.length=0;goCave(1)});await run(1.5);let fl=[];for(let t=0;t<9;t++){const r=await ev(()=>{UI.length=0;let g=0;while(!CV.lad&&g++<400){const k=Object.keys(CV.R)[0];if(!k)break;G.en=100;const[x,y]=k.split(',').map(Number);hitRock('t_pick',x,y);UI.length=0}if(!CV.lad)return 'none '+CV.f;const b=bfs(M,'cave',P.x/16|0,(P.y-2)/16|0,...CV.lad);P.x=CV.lad[0]*16+8;P.y=CV.lad[1]*16+10;return CV.f+':'+(b?b.length:'X')});fl.push(r);await run(1.6)}console.log(fl.join(' '),await ev(()=>CV.f+' '+JSON.stringify(G.inv.filter(Boolean).slice(6).map(s=>s.k+s.n))));
+// 모든 층이 이어지는지
+console.log(await ev(()=>{const bad=[];for(let f=1;f<=40;f++)for(let d=1;d<15;d++){G.day=d;CV.f=f;delete MAPS.cave;const m=getMap('cave');const K=Object.keys(CV.R);const s=m.spots.in;if(m.sol[s[1]*m.w+s[0]]||K.length<(f===40?0:5))bad.push(f+'/'+d+':'+K.length);const save=CV.R;CV.R={};for(const k of K){const[x,y]=k.split(',').map(Number);if(!bfs(m,'cave',s[0],s[1],x,y)){bad.push('unreach'+f+'/'+d);break}}CV.R=save}return bad.length+' '+bad.slice(0,8)}));

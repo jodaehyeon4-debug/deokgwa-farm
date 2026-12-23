@@ -1,0 +1,2 @@
+await ev(()=>{IN.touch=1});await start();await ev(()=>{IN.touch=1;enter('farm','beds',2)});await run(2);await shot('t1');await ev(()=>{TAB='obs';openUI('menu')});await run(.3);await shot('t2');await ev(()=>{UI.length=0;openUI('talk',{L:[['maru',1,TALK.maru.s[0][0]]]})});await run(3);await shot('t3');
+await ev(()=>{UI.length=0;save();toTitle()});await run(1);await shot('t4');await ev(()=>{const g=load(1);contGame(g)});await run(2);console.log(JSON.stringify(await ev(()=>[M.id,G.name,mode])));

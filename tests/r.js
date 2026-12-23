@@ -1,0 +1,6 @@
+// 진짜 키보드와 마우스
+await p.reload();await p.waitForTimeout(700);await p.keyboard.press('ArrowDown');await p.keyboard.press('Space');await p.waitForTimeout(400);await p.locator('input').fill('하늘이');await p.screenshot({path:'/tmp/r1.png'});
+const b=await ev(()=>{const h=HOT[HOT.length-3];return[(h.x+h.w/2)*U,(h.y+h.h/2)*U,h.w]});await p.mouse.click(b[0],b[1]);await p.waitForTimeout(1500);for(let i=0;i<9;i++){await p.keyboard.press('Space');await p.waitForTimeout(90)}
+console.log(JSON.stringify(await ev(()=>[mode,G.name,M.id,UI.length,P.x|0])));await p.keyboard.down('ArrowRight');await p.waitForTimeout(700);await p.keyboard.up('ArrowRight');console.log(await ev(()=>P.x|0));
+const g=await ev(()=>[(NS.halmeoni.x-camx)*Z,(NS.halmeoni.y-14-camy)*Z]);await p.mouse.click(g[0],g[1]);await p.waitForTimeout(3200);await p.screenshot({path:'/tmp/r2.png'});for(let i=0;i<34;i++){const pg=await ev(()=>UI.length&&UI[UI.length-1].k);if(!pg)break;await p.keyboard.press(pg==='page'?'Escape':'Space');await p.waitForTimeout(60)}
+console.log(JSON.stringify(await ev(()=>[G.q,count('s_potato'),UI.length])));await p.keyboard.press('KeyE');await p.waitForTimeout(200);await p.keyboard.press('Escape');await p.waitForTimeout(100);console.log(await ev(()=>UI.length));await p.screenshot({path:'/tmp/r3.png'});

@@ -1,0 +1,10 @@
+await start();await run(.3);
+await ev(()=>{for(let x=4;x<19;x++)for(let y=15;y<19;y++)if((x-3)%4){const cs=Object.keys(CROPS).filter(c=>c!=='waitflower');const c=cs[(x*4+y)%22];G.till.farm[x+','+y]={n:(x+y)%4,w:x%2,c,g:9,st:(x+y)%3+2}}for(let x=24;x<34;x++)for(let y=20;y<24;y++){delete G.deb[x+','+y];G.till.farm[x+','+y]={n:x%4,w:y%2,...(x<30?{c:'corn',g:3,st:y-20}:{})}}});
+await ev(()=>enter('farm','beds',2));await run(2.5);await shot('w1');
+await ev(()=>enter('farm',[28,24],2));await run(2.5);await shot('w2');
+await ev(()=>{G.min=1230;enter('farm','door',0)});await run(2.5);await shot('w3');
+await ev(()=>{G.min=780;enter('campus','deck',0)});await run(2.5);await shot('w4');
+await ev(()=>{G.min=1060;enter('campus','kid',0)});await run(2.5);await shot('w5');
+await ev(()=>{G.min=700;enter('school','lib',0)});await run(2.5);await shot('w6');
+await ev(()=>{enter('forest','tree',3)});await run(2.5);await shot('w7');
+await ev(()=>{enter('village','shop',0)});await run(2.5);await shot('w8');

@@ -1,0 +1,2 @@
+// 첫 판 저장 이어받기
+for(const [q,k] of [[1,'till'],[5,'friends'],[7,'drawer'],[8,'drawer'],[11,'plant'],[12,'free']]){console.log(q,await ev(([q,k])=>{const g=newGame(2,'옛판',{skin:1,hair:1,hc:0,top:0,bot:0});g.q=q;delete g.qk;g.till.farm={};g.deb={};store.setItem(SK+2,JSON.stringify(g));const o=load(2);startPlay(o);for(let i=0;i<30;i++)step(.033);save();const o2=load(2);return QUEST[o.q].k===k&&QUEST[o2.q].k===k},[q,k]))}

@@ -1,0 +1,3 @@
+// 괭이질 400번과 고장 난 저장 살리기
+await start({money:500});console.log(await ev(()=>{enter('farm',[30,26],0);step(.03);UI.length=0;let n=0;const bad=[];for(let i=0;i<400;i++){G.en=100;const x=24+i%16,y=21+(i%4);const k=x+','+y;delete G.deb[k];delete G.till.farm[k];const b=JSON.stringify(G.inv.map(s=>s&&s.k));useTool0('t_hoe',x,y);if(G.till.farm[k])n++;UI.length=0;step(.03);for(const s of G.inv)if(s&&!ITEMS[s.k])bad.push(s.k)}
+ G.inv[9]={k:'page_',n:1,q:0};G.col.page_=1;G.ship=[{k:'potato',n:2,q:0}];save();const g=load(1);return JSON.stringify({tilled:n,bad,inv9:g.inv[9],col:g.col.page_,ship:g.ship,tools:g.inv.slice(0,6).map(s=>s&&s.k),len:g.inv.length,same:Object.keys(g).length===Object.keys(G).length})}));

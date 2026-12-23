@@ -1,0 +1,2 @@
+// 악보 검사: 센박 가락이 화음 안에 있는지, 길게 겹치는 반음 부딪힘
+console.log(await ev(()=>{const out=[];for(const k in SONGS){const T=compile(k);let st=0,inn=0,cl=0;const L=T.ev.filter(e=>INS[e[1]][3]!==undefined);for(const e of L){for(const f of L){if(f===e||f[0]<e[0])continue;if(f[0]>=e[0]+e[3])continue;const ov=Math.min(e[0]+e[3],f[0]+f[3])-Math.max(e[0],f[0]);const d=Math.abs(e[2]-f[2]);if(d===1&&ov>.9)cl++}}const lo=Math.min(...L.map(e=>e[2])),hi=Math.max(...L.map(e=>e[2]));out.push(k+' 음 '+L.length+' 반음겹침 '+cl+' 음역 '+lo+'-'+hi+' 길이 '+beatT(T,T.len).toFixed(0))}return out.join('\n')}));

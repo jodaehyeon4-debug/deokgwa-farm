@@ -1,0 +1,5 @@
+await start();const o=await ev(()=>{const R=[];for(const id of Object.keys(MAPDEF)){if(id.startsWith('cave'))continue;let m;try{m=getMap(id)}catch(e){R.push(id+' ERR '+e.message);continue}const s0=m.spots.in||Object.values(m.spots)[0];if(!s0)continue;const S=new Uint8Array(m.w*m.h),q=[[s0[0],s0[1]]];S[s0[1]*m.w+s0[0]]=1;while(q.length){const[x,y]=q.pop();for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+a,Y=y+b,i=Y*m.w+X;if(X<0||Y<0||X>=m.w||Y>=m.h||S[i]||m.sol[i])continue;S[i]=1;q.push([X,Y])}}
+ for(const k in m.spots){const[x,y]=m.spots[k];if(!S[y*m.w+x])R.push(id+' spot '+k+' '+x+','+y+(m.sol[y*m.w+x]?' solid':''))}
+ for(const a of m.acts){let ok=0;const w=a.w||1,h=a.h||1;for(let x=a.x-1;x<=a.x+w;x++)for(let y=a.y-1;y<=a.y+h;y++)if(S[y*m.w+x])ok=1;if(!ok)R.push(id+' act '+JSON.stringify(a).slice(0,80))}
+ for(const a of m.warps){let ok=0;for(let x=a.x;x<a.x+(a.w||1);x++)for(let y=a.y;y<a.y+(a.h||1);y++)if(S[y*m.w+x])ok=1;if(!ok)R.push(id+' warp '+JSON.stringify(a).slice(0,90))}}
+return R});console.log(o.join('\n')||'all reachable');

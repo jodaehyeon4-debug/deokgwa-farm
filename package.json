@@ -1,0 +1,9 @@
+{
+  "name": "deokgwa-farm",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "덕과초 텃밭 일기: 도트 힐링 농장 게임",
+  "scripts": { "build": "node build.mjs", "test": "node t.mjs tests/fn.js 844 390 1" },
+  "devDependencies": { "galmuri": "2.40.3", "playwright": "^1.40.0" }
+}

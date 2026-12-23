@@ -1,0 +1,21 @@
+// 진짜 순서대로 놀아 보기
+await start();
+await ev(()=>{window._dw=drawWorld;window.log=[];
+ window.S=(s,d)=>{for(let i=0;i<s/(d||.033);i++)step(d||.033)};
+ window.skip=()=>{let n=0;while(UI.length&&n++<300){const u=UI[UI.length-1];if(u.k==='talk'){if(u.q){step(.033);HOT.find(h=>!h.inv).fn()}else{u.c=999;nextTalk(u)}}else if(u.k==='page'||u.k==='fact'||u.k==='morning'||u.k==='night'||u.k==='mail'||u.k==='catch'){step(.033);const h=HOT.find(h=>h.esc);h.fn()}else break;step(.033)}if(n>290)console.log('# skip stuck',UI.map(u=>u.k).join())};
+ window.go=(x,y,act)=>{gotoTile(x,y,act);if(!P.auto){console.log('# nopath',M.id,x,y,Math.floor(P.x/16),Math.floor(P.y/16));return}let n=0;const m=M.id;while((P.auto||fadeCb||P.lock)&&n++<1500)step(.033);S(.8);if(n>1490)console.log('# go timeout',m,x,y)};
+ window.act=()=>{IN.mact=0;doAction();S(.45)}});
+const st=async t=>console.log('#',t,JSON.stringify(await ev(()=>({m:M.id,x:P.x/16|0,y:P.y/16|0,q:QUEST[G.q].n,qn:G.qn,min:G.min|0,en:G.en|0,ui:UI.map(u=>u.k)}))));
+await ev(()=>{P.auto=null;go(13,8,1)});await st('gm');await run(.3);await shot('p1');await ev(()=>skip());await st('after gm');
+await ev(()=>{go(6,13);});await st('out');await ev(()=>go(4,19));await st('beds');
+await ev(()=>{for(const x of [4,5,6]){go(x,19);P.dir=2;G.sel=0;act();G.sel=G.inv.findIndex(s=>s&&s.k==='s_potato');act();G.sel=1;act()}});await st('planted');await shot('p2');
+await ev(()=>{for(const k in G.till.farm){const t=G.till.farm[k];if(t.c==='scallion'){const[x,y]=k.split(',').map(Number);go(x,y+1);P.dir=2;G.sel=8;act();skip()}}});await st('scallion');await ev(()=>{const i=G.inv.findIndex(s=>s&&s.k==='scallion');if(i<0)return console.log('# no leek');go(40,12,1);step(.03);const h=HOT.filter(h=>h.rfn);console.log('# box',UI.map(u=>u.k).join(),h.length);h[i]&&h[i].fn();while(UI.length)closeUI();S(.5)});await st('box');await ev(()=>{go(0,24)});await st('campus?');await ev(()=>{const w=M.warps.find(w=>w.tx==='door_lobby');go(w.x,w.y)});await st('lobby');await run(.5);await shot('p3');
+await ev(()=>{go(37,9,1)});await st('lib');await ev(()=>skip());await st('after');
+await ev(()=>{go(41,6,1)});await st('book');await ev(()=>{while(UI.length)closeUI()});
+await ev(()=>{for(const k of ['maru','yeoul','bori','noeul','sandeul']){const n=NS[k];const path=k+' '+n.map;enter(n.map,[Math.floor(n.x/16),Math.floor(n.y/16)+1],2);S(.4);const a=npcNear();if(a!==k)console.log('# near',k,a,n.map);talkTo(k);skip()}});await st('friends');
+await ev(()=>{G.min=1200;enter('home','in',2);go(3,7,1)});await st('bed');await ev(()=>{const u=UI[0];u.o[0][1]();UI.length=0;S(2)});await run(1);await st('morning');await shot('p4');await ev(()=>skip());
+await ev(()=>{enter('farm','door',0);S(.5);go(38,12,1)});await st('mail');await run(.4);await shot('p5');await ev(()=>skip());
+for(let d=0;d<5;d++)await ev(()=>{for(const k in G.till.farm)G.till.farm[k].w=1;const r=newDay();enter('farm','door',0);resetNPC();S(.3)});await ev(()=>skip());
+await ev(()=>{go(5,19);P.dir=2});await run(.4);await shot('p6');await ev(()=>{act();skip()});await st('harvest');await shot('p7');
+await ev(()=>{G.sel=5;P.x+=16;act()});await run(.4);await shot('p8');await ev(()=>{while(UI.length)closeUI();go(40,12,1)});await st('ship');
+await ev(()=>{const i=G.inv.findIndex(s=>s&&s.k==='potato');step(.03);const h=HOT.filter(h=>h.rfn)[i];h.fn();closeUI();newDay();S(.2)});await st('shared');

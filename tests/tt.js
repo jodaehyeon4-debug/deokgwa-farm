@@ -1,0 +1,1 @@
+await p.mouse.click(600,20);await ev(async()=>{initAudio();await SMP.ready;SMP.ok=1;openUI('radio');step(.03);HOT.filter(h=>!h.esc)[6].fn()});await p.waitForTimeout(800);await shot('tt');console.log(await ev(()=>[PEND,mode].join()));await ev(()=>{UI.length=0});await shot('tt2');

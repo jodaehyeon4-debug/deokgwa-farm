@@ -1,0 +1,3 @@
+await start({season:0,day:9,money:500});for(const[id,s]of[['village',[40,30]],['campus',[45,34]],['river',[33,18]],['cafe',[9,10]],['beach',[38,20]]]){console.log(id,await ev(([id,s])=>{UI.length=0;G.min=1200;enter(id,[...s,0],0);for(let i=0;i<20;i++)step(.016);UI.length=0;const a=performance.now();for(let i=0;i<120;i++)step(.016);return((performance.now()-a)/120).toFixed(2)},[id,s]))}
+// 옛 저장 파일
+console.log(await ev(()=>{const g=JSON.parse(JSON.stringify(G));for(const k of['sunbok','rin','yeot','bomi'])delete g.npc[k];delete g.cave;delete g.letters;g.map='campus';localStorage.setItem('deokgwa_garden_2',JSON.stringify(g));return Object.keys(localStorage).join()}));
