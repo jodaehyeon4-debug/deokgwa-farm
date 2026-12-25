@@ -95,7 +95,7 @@ function doAct(a,A){switch(a.t){case'say':say(a.x);break;case'bed':openUI('ask',
   case'piano':openUI('piano');break;case'sit':P.sit=1;P.dir=0;toast('계단 객석에 앉아 쉬어요. 힘이 천천히 돌아와요.');break;
   case'loft':P.lock=1;fadeTo(()=>{P.x=28*16+12;P.y=6*16+10;P.slide={x0:28*16+12,y0:6*16+4,x1:30*16-6,y1:11*16+4,t:0,d:.9};sfx('slide');camSnap()});break;
   case'slide':P.slide={x0:a.x,y0:a.y0,x1:a.x,y1:a.y1,t:0,d:.95,end:()=>{G.flags.sl=(G.flags.sl||0)+1;if(G.flags.sl===1)toast('미끄럼틀이 바람처럼 빨라요! 데크에서 언제든 탈 수 있어요.')}};sfx('slide');break;
-  case'tramp':P.lock=1;P.x=91*16+8;P.y=20*16+12;P.tramp={n:0,t:0};break;
+  case'tramp':P.lock=1;P.tramp={n:0,t:0,bx:P.x,by:P.y};P.x=a.x;P.y=a.y;break;
   case'coop':if(G.flags.coop)fadeTo(()=>enter('coop','in',2));else say('오래된 닭장이에요. 문이 널빤지로 막혀 있어요. 씨앗 도서관의 봄 서랍을 채우면 고칠 수 있대요.');break;case'green':if(G.flags.green)fadeTo(()=>enter('green','in',2));else say('유리가 깨진 온실이에요. 덩굴이 가득해요. 씨앗 도서관의 가을 서랍을 채우면 고칠 수 있대요.');break;
   case'giant':if(G.flags.capsule&&!G.flags.capsuleDone&&pagesN()>=6)startCapsule();else if(G.flags.capsuleDone)say('느티나무의 구멍 속에 새로 묻은 우리들의 유리병이 있어요.');else say(G.flags.capsule?'이 아래에 무언가 묻혀 있대요. 일기를 여섯 쪽 넘게 모으면 정확한 자리를 알 수 있을 거예요.':'마을을 오래 지켜 온 느티나무예요. 귀를 대면 물이 올라가는 소리가 들리는 것 같아요.');break}}
 const say=t=>openUI('talk',{L:[['nar',0,t]]});
@@ -186,7 +186,7 @@ function festAct(){const f=festNow();if(!f||f.map!==M.id||G.today.fest||UI.lengt
 const LTR=[];function later(t,f){LTR.push({t,f})}
 function gameTick(dt){if(!UI.length)for(let i=LTR.length-1;i>=0;i--){LTR[i].t-=dt;if(LTR[i].t<=0){const f=LTR[i].f;LTR.splice(i,1);f()}}G.play+=dt;feelTick(dt);const busy=UI.length>0;if(!busy&&!P.lock&&!FI){const sp=[7,5.4,4.2][OPT.spd];G.min+=dt*10/sp;if(Math.floor(G.min/10)!==Math.floor((G.min-dt*10/sp)/10)&&G.min>=1440){G.min=1439;toast('밤이 너무 늦었어요. 할머니께서 집으로 데려다주셨어요.');sleep()}}
   if(P.act>0){P.act-=dt;if(P.act<0)P.act=0}if(P.hop>0)P.hop-=dt;movePlayer(dt);if(P.sit&&!busy){P.sitT=(P.sitT||0)+dt;if(P.sitT>.8){P.sitT=0;G.en=Math.min(G.maxen,G.en+1.5)}}
-  if(P.tramp){P.tramp.t+=dt;if(P.tramp.t>.62){P.tramp.t=0;P.tramp.n++;sfx('boing');if(P.tramp.n>=5){P.tramp=null;P.lock=0;P.y=22*16+8;P.hop=.2}}}
+  if(P.tramp){P.tramp.t+=dt;if(P.tramp.t>.62){P.tramp.t=0;P.tramp.n++;sfx('boing');if(P.tramp.n>=5){const b0=[P.tramp.bx,P.tramp.by];P.tramp=null;P.lock=0;P.x=b0[0];P.y=b0[1];P.hop=.2}}}
   if(!busy)for(const k in NS)npcTick(NS[k],dt);critTick(dt);ballTick(dt);barkTick(dt);for(const k in NS){const n=NS[k];if(n.bk&&(n.bk.t+=dt)>3)n.bk=null}fishTick(busy?0:dt);
   for(let i=FX.length-1;i>=0;i--){const p=FX[i];p.t+=dt;p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.t>p.l)FX.splice(i,1)}for(let i=FL.length-1;i>=0;i--){const f=FL[i];f.a+=dt;f.y-=dt*12;if(f.a>1.8)FL.splice(i,1)}
   if(P.emo){P.emo.t+=dt;if(P.emo.t>1.3)P.emo=null}for(const o of M.objs)if(o.shk>0)o.shk-=dt;

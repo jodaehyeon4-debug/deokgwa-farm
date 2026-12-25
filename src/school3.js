@@ -231,10 +231,36 @@ BLD.rock3=v=>XP(24,17,p=>p.ball(12,10,10+v%2,7,P7(['#8a8a87','#9b9992','#77787a'
   m.objs.push({key:'b:pergola',x:87*16-8,y:16*16+4,a:'l',sy:15*16+12});for(let i=0;i<6;i++)m.o('nat:flowerbed:'+i,87+i*2,14,{w:2,dy:2});
   m.o('b:swing3',12,22,{w:3,h:1,act:{t:'say',x:'파란 지붕 그네예요. 바람이 불면 혼자서도 조금씩 흔들려요.'}});
   m.o('b:climb',52,45,{w:3,h:1,act:{t:'say',x:'양쪽으로 미끄러져 내려올 수 있는 쇠 놀이대예요. 햇볕을 받아 따뜻해요.'}});
-  for(const[x,y]of[[71,40],[71,42]])m.o('b:ball',x,y,{});[[95,18],[96,19],[98,18],[97,17]].forEach(([x,y],i)=>m.o('b:rock3:'+i,x,y,{}));return m}}
+  for(const[x,y]of[[71,40],[71,42]])m.o('b:ball',x,y,{});[[96,17],[96,19],[98,18],[97,17]].forEach(([x,y],i)=>m.o('b:rock3:'+i,x,y,{}));return m}}
 // 강당 안: 하얀 벽, 연두 띠, 벽돌 아랫단, 높은 창
 {const g0=MAPDEF.gym;MAPDEF.gym=()=>{const m=g0();m.objs=m.objs.filter(o=>!/f:window/.test(o.key));for(const x of[3,18.6])wallObj(m,'f:swin:4',x,4);
   m.paint.push(p=>{const X=32,L=22*16,Y=48,cur=x=>x>=9*16&&x<17*16;for(let x=X-10;x<X+L+10;x++)for(let y=38;y<48;y++)p.set(x,y,y===38?'#f8f5ea':y===47?'#8d8790':'#d9d5ca');for(const x of[X-10,X+L])p.rect(x,38,10,17*16-32,'#d9d5ca').v_(x,38,17*16-32,'#f8f5ea').v_(x+9,38,17*16-32,'#8d8790');
     for(let x=X;x<X+L;x++)for(let y=Y;y<Y+48;y++){if(cur(x)&&y<3*16+32)continue;p.set(x,y,y<Y+30?S3.w[x%12===0?3:4]:y<Y+33?S3.mint[y===Y+30?6:4]:'#a06a58')}K.bricks(p,X,Y+33,L,15,P7('#a06a58',.9),{seed:12});K.boards(p,X,96,L,11*16,P7('#d8a868',.6),{bh:5,seed:4});shd(p,X,96,L,5,.25);
     p.rect(X-10,96+11*16,L+20,8,'#d9d5ca').h_(X-10,96+11*16,L+20,'#f8f5ea').h_(X-10,103+11*16,L+20,'#8d8790');K.boards(p,12*16,17*16,32,16,S3.deck,{bh:4,full:1});
     const W='#f7f2e2',O='#d2652e';for(const y of[128,256])p.rect(48,y,320,2,W);for(const x of[48,207,367])p.rect(x,128,2,129,W);for(let i=0;i<400;i++){const a=i/400*TAU;p.set(208+Math.cos(a)*30,192+Math.sin(a)*26,O).set(208+Math.cos(a)*29,192+Math.sin(a)*25,O)}for(const s of[0,1])for(let i=0;i<200;i++){const a=(i/200-.5)*Math.PI,x=s?368-Math.cos(a)*44:48+Math.cos(a)*44;p.set(x,192+Math.sin(a)*40,W)}});return m}}
+// ===== 흰검 줄무늬 천막 건물: 그 안이 트램펄린 =====
+MAPNAME.tent='트램펄린장';
+BLD.tent=s=>XP(100,118,p=>{const K_=P7('#2b2d33',.9),W=P7('#dfe0dc',.55),G=P7('#c9ccca',.6),cx=50,top=i=>30*Math.sqrt(Math.max(0,1-((i-cx)/48)**2));
+  // 둥근 지붕: 줄무늬 띠가 뒤로 이어진다
+  for(let x=2;x<98;x++){const h=top(x+.5);for(let d=0;d<49;d++){const b=(d/7)|0,y=Math.round(81-h-d),C=b%2?W:K_,t=x<16?5:x<34?6:x<56?5:x<78?4:3;p.set(x,y,s===3&&h>17&&(x*3+d*5)%11<8?SNOWC[2]:C[d%7===6?Math.min(6,t+1):b%2?t:Math.max(1,t-1)])}}
+  // 앞면
+  for(let x=2;x<98;x++){const y0=Math.round(81-top(x+.5));for(let y=y0;y<115;y++)p.set(x,y,y<y0+3?K_[y===y0?5:3]:y>=94?K_[y===94?6:x%16===0?1:3]:G[x%16===0?2:x%16===1?6:4])}
+  p.h_(2,114,96,K_[0]);
+  // 걷어 올린 문: 안쪽 트램펄린이 보인다
+  p.rect(33,68,34,47,K_[1]);for(let y=71;y<115;y++)for(let x=36;x<64;x++)p.set(x,y,y<92?((x>>2)%2?'#a9aca9':'#5a5d62'):y<96?S3.blue[5]:y<106?((x+y)%4===0?'#454b58':'#2c303a'):S3.blue[y<109?4:3]);shd(p,36,71,28,6,.45);p.rect(31,65,38,5,G[5]).h_(31,65,38,G[6]).h_(31,69,38,G[2]);for(const x of[33,65])p.rect(x,70,3,45,W[5]).v_(x,70,45,W[6])});
+F.tbed=()=>{const w=144,h=92,p=new Px(w,h),B=S3.blue;p.rect(0,2,w,82,B[4]).h_(0,2,w,B[6]).h_(0,3,w,B[6]).v_(0,2,82,B[6]).v_(w-1,2,82,B[2]);p.rect(0,80,w,9,B[2]).h_(0,80,w,B[1]).h_(0,88,w,B[0]);for(let x=24;x<w;x+=24)p.v_(x,2,9,B[2]).v_(x,72,8,B[2]).v_(x,81,7,B[1]);
+  for(const x of[9,75]){p.rect(x,11,60,61,B[1]);p.rect(x+2,13,56,57,'#2c303a');for(let j=0;j<57;j++)for(let i=0;i<56;i++)if((i+j)%4===0)p.set(x+2+i,13+j,'#444a57');for(let i=3;i<56;i+=4)p.v_(x+i,11,3,S3.steel[6]).v_(x+i,69,3,S3.steel[5]);for(let j=3;j<58;j+=4)p.h_(x,12+j,3,S3.steel[6]).h_(x+57,12+j,3,S3.steel[5]);const c='#e8c840';p.rect(x+26,40,9,2,c).rect(x+29,37,3,8,c)}
+  p.v_(71,3,77,B[6]).v_(72,3,77,B[2]);return p.outline('#2a3450',{nobot:1})};
+MAPDEF.tent=()=>{const m=new MapB('tent',15,14,T.BLACK,{inside:1,seed:9});m.block(0,0,15,14);m.r(T.FLOOR,2,5,11,7).block(2,5,11,7,0);m.r(T.FLOOR,7,12,1,1).block(7,12,1,1,0);m.warp(7,12,1,1,'campus','tent',0,0);
+  m.paint.push(p=>{const X=32,L=11*16,K_=P7('#2b2d33',.8),W=P7('#dfe0dc',.5);
+    for(let y=80;y<192;y++)for(let x=X;x<X+L;x++)p.set(x,y,x%16===0||y%16===0?'#8f9a94':(x*7+y*11)%31<2?'#b4beb6':'#a6b1aa');
+    // 둥근 천장과 줄무늬 벽
+    for(let x=X-6;x<X+L+6;x++){const h=Math.round(30*Math.sqrt(Math.max(0,1-((x+.5-X-L/2)/(L/2+6))**2)));for(let y=48-h;y<80;y++){const u=((x-X+8)/16|0)%2;p.set(x,y,y<50-h?K_[5]:y>=66?K_[y===66?6:3]:(u?W:K_)[y<54-h?2:u?4:3])}}
+    shd(p,X,80,L,5,.3);for(const x of[X-8,X+L])p.rect(x,66,8,134,K_[3]).v_(x,66,134,K_[6]).v_(x+7,66,134,K_[1]);p.rect(X-8,192,5*16+8,8,K_[3]).h_(X-8,192,5*16+8,K_[6]).rect(8*16,192,5*16+8,8,K_[3]).h_(8*16,192,5*16+8,K_[6]);
+    for(let y=192;y<208;y++)for(let x=112;x<128;x++)p.set(x,y,'#a6b1aa');for(let i=0;i<60;i++)lum(p,5*16+i*.4|0,100+i,70,1,.08,'#fff4d8')});
+  m.objs.push({key:'f:tbed',x:3*16,y:10*16+12,a:'l',sy:6*16});m.block(3,5,9,5);for(const[x,w,c]of[[3,4,5*16+7],[7,5,9*16+9]])m.act(x,5,w,5,{t:'tramp',x:c,y:8*16+2});
+  m.o('f:swbench',11,11,{w:2,act:{t:'say',x:'신발을 벗어 두는 자리예요. 양말 한 짝이 덩그러니 남아 있어요.'}});m.spot('in',7,11,2);m.lights.push([7*16+8,7*16,130]);return m};
+F.swbench=()=>XP(34,20,p=>{const R=S3.wood;p.rect(1,4,32,6,R[5]).h_(1,4,32,R[6]).rect(1,10,32,3,R[2]).rect(4,13,3,6,R[3]).rect(27,13,3,6,R[2]).rect(9,1,4,4,'#d8584a').rect(14,1,4,4,'#d8584a').rect(20,2,5,3,'#f4f4ee')});
+{const c2=MAPDEF.campus;MAPDEF.campus=()=>{const m=c2();m.objs=m.objs.filter(o=>o.key!=='b:tramp');m.acts=m.acts.filter(a=>!(a.act&&a.act.t==='tramp'));m.block(90,20,5,3,0);
+  m.objs.push({key:'b:tent',x:88*16+14,y:23*16,a:'l',sy:22*16+8});m.block(89,18,6,5);m.block(91,22,2,1,0);m.warp(91,22,2,1,'tent','in',0,2);m.spot('tent',91,23,0);
+  m.objs=m.objs.filter(o=>!(o.key==='b:sign'&&o.x>86*16&&o.x<90*16));m.block(88,23,1,1,0);m.acts=m.acts.filter(a=>!(a.x===88&&a.y===23));m.o('b:sign',86,23,{act:{t:'say',x:'→ 덕과초 텃밭. 작은 발자국이 많이 찍혀 있어요.'}});return m}}
