@@ -246,21 +246,28 @@ BLD.tent=s=>XP(100,118,p=>{const K_=P7('#2b2d33',.9),W=P7('#dfe0dc',.55),G=P7('#
   // 앞면
   for(let x=2;x<98;x++){const y0=Math.round(81-top(x+.5));for(let y=y0;y<115;y++)p.set(x,y,y<y0+3?K_[y===y0?5:3]:y>=94?K_[y===94?6:x%16===0?1:3]:G[x%16===0?2:x%16===1?6:4])}
   p.h_(2,114,96,K_[0]);
-  // 걷어 올린 문: 안쪽 트램펄린이 보인다
-  p.rect(33,68,34,47,K_[1]);for(let y=71;y<115;y++)for(let x=36;x<64;x++)p.set(x,y,y<92?((x>>2)%2?'#a9aca9':'#5a5d62'):y<96?S3.blue[5]:y<106?((x+y)%4===0?'#454b58':'#2c303a'):S3.blue[y<109?4:3]);shd(p,36,71,28,6,.45);p.rect(31,65,38,5,G[5]).h_(31,65,38,G[6]).h_(31,69,38,G[2]);for(const x of[33,65])p.rect(x,70,3,45,W[5]).v_(x,70,45,W[6])});
-F.tbed=()=>{const w=144,h=92,p=new Px(w,h),B=S3.blue;p.rect(0,2,w,82,B[4]).h_(0,2,w,B[6]).h_(0,3,w,B[6]).v_(0,2,82,B[6]).v_(w-1,2,82,B[2]);p.rect(0,80,w,9,B[2]).h_(0,80,w,B[1]).h_(0,88,w,B[0]);for(let x=24;x<w;x+=24)p.v_(x,2,9,B[2]).v_(x,72,8,B[2]).v_(x,81,7,B[1]);
-  for(const x of[9,75]){p.rect(x,11,60,61,B[1]);p.rect(x+2,13,56,57,'#2c303a');for(let j=0;j<57;j++)for(let i=0;i<56;i++)if((i+j)%4===0)p.set(x+2+i,13+j,'#444a57');for(let i=3;i<56;i+=4)p.v_(x+i,11,3,S3.steel[6]).v_(x+i,69,3,S3.steel[5]);for(let j=3;j<58;j+=4)p.h_(x,12+j,3,S3.steel[6]).h_(x+57,12+j,3,S3.steel[5]);const c='#e8c840';p.rect(x+26,40,9,2,c).rect(x+29,37,3,8,c)}
-  p.v_(71,3,77,B[6]).v_(72,3,77,B[2]);return p.outline('#2a3450',{nobot:1})};
-MAPDEF.tent=()=>{const m=new MapB('tent',15,14,T.BLACK,{inside:1,seed:9});m.block(0,0,15,14);m.r(T.FLOOR,2,5,11,7).block(2,5,11,7,0);m.r(T.FLOOR,7,12,1,1).block(7,12,1,1,0);m.warp(7,12,1,1,'campus','tent',0,0);
-  m.paint.push(p=>{const X=32,L=11*16,K_=P7('#2b2d33',.8),W=P7('#dfe0dc',.5);
-    for(let y=80;y<192;y++)for(let x=X;x<X+L;x++)p.set(x,y,x%16===0||y%16===0?'#8f9a94':(x*7+y*11)%31<2?'#b4beb6':'#a6b1aa');
-    // 둥근 천장과 줄무늬 벽
-    for(let x=X-6;x<X+L+6;x++){const h=Math.round(30*Math.sqrt(Math.max(0,1-((x+.5-X-L/2)/(L/2+6))**2)));for(let y=48-h;y<80;y++){const u=((x-X+8)/16|0)%2;p.set(x,y,y<50-h?K_[5]:y>=66?K_[y===66?6:3]:(u?W:K_)[y<54-h?2:u?4:3])}}
-    shd(p,X,80,L,5,.3);for(const x of[X-8,X+L])p.rect(x,66,8,134,K_[3]).v_(x,66,134,K_[6]).v_(x+7,66,134,K_[1]);p.rect(X-8,192,5*16+8,8,K_[3]).h_(X-8,192,5*16+8,K_[6]).rect(8*16,192,5*16+8,8,K_[3]).h_(8*16,192,5*16+8,K_[6]);
-    for(let y=192;y<208;y++)for(let x=112;x<128;x++)p.set(x,y,'#a6b1aa');for(let i=0;i<60;i++)lum(p,5*16+i*.4|0,100+i,70,1,.08,'#fff4d8')});
-  m.objs.push({key:'f:tbed',x:3*16,y:10*16+12,a:'l',sy:6*16});m.block(3,5,9,5);for(const[x,w,c]of[[3,4,5*16+7],[7,5,9*16+9]])m.act(x,5,w,5,{t:'tramp',x:c,y:8*16+2});
-  m.o('f:swbench',11,11,{w:2,act:{t:'say',x:'신발을 벗어 두는 자리예요. 양말 한 짝이 덩그러니 남아 있어요.'}});m.spot('in',7,11,2);m.lights.push([7*16+8,7*16,130]);return m};
+  shd(p,2,80,96,3,.2);p.v_(50,96,18,K_[2])});
+// 서쪽 옆문으로 올라가는 자줏빛 나무 계단과 하얀 손잡이
+BLD.tstair=()=>XP(44,66,p=>{const R=P7('#7a4a4c',.85),W=S3.w,b=62;p.rect(34,8,7,38,'#5a6a86').rect(35,38,6,6,S3.blue[5]);
+  for(let i=0;i<5;i++){const x=3+i*7,y=b-4*(i+1);p.rect(x,y-12,7,12,R[5]).h_(x,y-12,7,R[6]).v_(x,y-12,12,R[6]).v_(x+6,y-12,12,R[3]).rect(x,y,7,b-y,R[3]).h_(x,y,7,R[4]);if(i%2)p.v_(x+3,y+2,b-y-3,R[2])}
+  const rail=(d,C)=>{p.rect(3,b-22-d,3,18,W[C]).rect(36,b-43-d,3,20,W[C]).line(4,b-22-d,37,b-43-d,W[C],3).line(4,b-23-d,37,b-44-d,W[6]).line(5,b-14-d,36,b-34-d,S3.steel[4],1)};rail(12,3);rail(0,5);
+  p.rect(33,4,10,4,W[5]).h_(33,4,10,W[6]).rect(40,4,3,42,W[4]).v_(40,4,42,W[6])});
+F.tbed=()=>{const w=80,h=52,p=new Px(w,h),Y=P7('#d8b430',.8);p.rect(0,0,w,h,Y[4]).h_(0,0,w,Y[6]).v_(0,0,h,Y[6]).h_(0,h-1,w,Y[2]).v_(w-1,0,h,Y[2]);p.rect(3,3,w-6,h-6,'#3c444c').rect(6,5,w-12,h-10,'#c4ccd0').rect(7,6,w-14,h-12,'#222831');
+  for(let j=6;j<h-6;j++)for(let i=7;i<w-7;i++)if((i+j)%4===0)p.set(i,j,'#363e4a');p.rect(33,25,14,2,'#d8584a').rect(39,20,2,12,'#d8584a');return p};
+MAPDEF.tent=()=>{const m=new MapB('tent',11,16,T.BLACK,{inside:1,seed:9});m.block(0,0,11,16);m.r(T.FLOOR,2,5,7,9).block(2,5,7,9,0);m.r(T.FLOOR,1,13,1,1).block(1,13,1,1,0);m.warp(1,13,1,1,'campus','tent',0,3);
+  m.paint.push(p=>{const X=32,L=7*16,K_=P7('#2b2d33',.8),W=P7('#dfe0dc',.5),B=S3.blue,cx=X+L/2,N='#eef0ee';
+    // 파란 완충판 바닥
+    for(let y=80;y<224;y++)for(let x=X;x<X+L;x++)p.set(x,y,(y-80)%36===0||(x-X)%56===0?B[2]:(y-80)%36===1?B[5]:(x*7+y*11)%37<2?B[5]:B[4]);
+    // 북쪽 벽: 비치는 회색 천과 하얀 그물, 그 위로 이어지는 줄무늬 지붕
+    for(let x=X-6;x<X+L+6;x++){const a=Math.sqrt(Math.max(0,1-((x+.5-cx)/(L/2+6))**2));for(let d=0;d<5;d++){const h=Math.round(a*(46-d*5));for(let y=50-h;y<50;y++)p.set(x,y,d===4?'#b9beba':(d%2?W:K_)[y===50-h?6:d%2?4:3])}for(let y=50;y<80;y++)p.set(x,y,y<52?'#d8dcd8':'#a9b0ae')}
+    for(let x=X-6;x<X+L+6;x++)for(let y=52;y<80;y++)if(x%5===0||y%5===0)p.set(x,y,N);for(const x of[X-3,cx-1,X+L])p.rect(x,50,3,30,W[5]).v_(x+2,50,30,W[2]);
+    for(const x of[X-8,X+L]){for(let y=80;y<224;y++)for(let i=0;i<8;i++)p.set(x+i,y,(i%4===0||y%5===0)?N:'#8f9694');for(let y=92;y<224;y+=44)p.rect(x+1,y,6,14,W[5]).h_(x+1,y+13,6,W[2])}
+    shd(p,X,80,L,4,.25);p.rect(X-8,224,L+16,8,K_[3]).h_(X-8,224,L+16,K_[6]).h_(X-8,231,L+16,K_[1]);
+    p.rect(16,208,16,16,P7('#7a4a4c',.85)[4]).h_(16,212,16,P7('#7a4a4c',.85)[2]).h_(16,218,16,P7('#7a4a4c',.85)[2]).rect(22,186,10,22,'#8fa0b4').rect(20,184,12,3,W[5]).rect(20,184,3,24,W[5]).rect(16,224,16,3,W[4])});
+  for(const y of[5,9]){m.objs.push({key:'f:tbed',x:3*16,y:(y+3)*16+10,a:'l',flat:1});m.block(3,y,5,4);m.act(3,y,5,4,{t:'tramp',x:5*16+8,y:(y+2)*16+2})}
+  m.block(3,8,5,1,0);
+  m.o('f:swbench',7,13,{w:2,act:{t:'say',x:'신발을 벗어 두는 자리예요. 양말 한 짝이 덩그러니 남아 있어요.'}});m.spot('in',3,13,1);m.lights.push([5*16+8,8*16,130]);return m};
 F.swbench=()=>XP(34,20,p=>{const R=S3.wood;p.rect(1,4,32,6,R[5]).h_(1,4,32,R[6]).rect(1,10,32,3,R[2]).rect(4,13,3,6,R[3]).rect(27,13,3,6,R[2]).rect(9,1,4,4,'#d8584a').rect(14,1,4,4,'#d8584a').rect(20,2,5,3,'#f4f4ee')});
 {const c2=MAPDEF.campus;MAPDEF.campus=()=>{const m=c2();m.objs=m.objs.filter(o=>o.key!=='b:tramp');m.acts=m.acts.filter(a=>!(a.act&&a.act.t==='tramp'));m.block(90,20,5,3,0);
-  m.objs.push({key:'b:tent',x:88*16+14,y:23*16,a:'l',sy:22*16+8});m.block(89,18,6,5);m.block(91,22,2,1,0);m.warp(91,22,2,1,'tent','in',0,2);m.spot('tent',91,23,0);
-  m.objs=m.objs.filter(o=>!(o.key==='b:sign'&&o.x>86*16&&o.x<90*16));m.block(88,23,1,1,0);m.acts=m.acts.filter(a=>!(a.x===88&&a.y===23));m.o('b:sign',86,23,{act:{t:'say',x:'→ 덕과초 텃밭. 작은 발자국이 많이 찍혀 있어요.'}});return m}}
+  m.objs.push({key:'b:tent',x:88*16+14,y:23*16,a:'l',sy:22*16+8});m.block(89,18,6,5);m.objs.push({key:'b:tstair',x:87*16-9,y:22*16+15,a:'l',sy:21*16+8});m.block(87,20,2,2);m.warp(88,22,1,1,'tent','in',0,1);m.spot('tent',86,22,3);
+  m.objs=m.objs.filter(o=>!(o.key==='b:sign'&&o.x>86*16&&o.x<90*16));m.block(88,23,1,1,0);m.acts=m.acts.filter(a=>!(a.x===88&&a.y===23));m.o('b:sign',95,23,{act:{t:'say',x:'→ 덕과초 텃밭. 작은 발자국이 많이 찍혀 있어요.'}});return m}}
