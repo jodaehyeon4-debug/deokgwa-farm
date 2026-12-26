@@ -98,7 +98,7 @@ room=(m,x,y,w,h,fl,wall,trim)=>{m.r(fl,x,y,w,h);m.block(x,y,w,h,0);const solo=![
 add('home',(rug,wall)=>{rug('88:56:0',5.4,11.4);wall('frame:1',2.4,3.7);wall('wshelf:0',9.4,3.1);wall('frame:2',12.2,3.6)});
 add('shop',(rug,wall,put)=>{rug('80:44:2',5.6,11.2);wall('frame:2',12.7,3.7);put('barrel',13,6);put('sacks',9,11,2);put('basket:0',2,11);put('basket:2',3,11)});
 add('workshop',(rug,wall,put)=>{wall('wshelf:1',5.2,3.9);wall('frame:0',8.2,3.8);wall('wshelf:2',9.8,3.5);put('firewood',2,8,2);put('barrel',13,8);put('barrel',2,11);put('sacks',10,11,2)});
-add('cafe',(rug,wall,put)=>{rug('112:40:3',6.5,13.7);wall('frame:0',6.2,3.6);wall('frame:2',10.6,3.4);wall('herbs',7.6,3.6);put('floorlamp',2,13);put('stove',17,13)});
+add('cafe',(rug,wall,put)=>{rug('112:40:3',6.5,12.9);wall('frame:0',6.2,3.6);wall('frame:2',10.6,3.4);wall('herbs',7.6,3.6);put('floorlamp',2,13);put('stove',17,13)});
 add('clinic',(rug,wall,put)=>{rug('64:36:4',6,11.4);wall('wshelf:2',2.4,4.4);wall('frame:2',11.6,3.8);put('woodbench',2,11,2);put('basket:1',12,6)});
 add('postoff',(rug,wall,put)=>{rug('72:40:1',5.8,11.2);wall('wshelf:0',10.6,4.2);wall('frame:0',12.75,3.9);put('sacks',12,6,2);put('barrel',13,8)});
 add('barn',(rug,wall,put)=>{put('barrel',2,11);put('barrel',3,11);put('sacks',16,11,2);});
