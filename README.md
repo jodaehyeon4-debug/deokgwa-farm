@@ -35,4 +35,5 @@ npm run build
 
 - 인물 초상의 원화는 이미지 생성 AI로 뽑아 도트로 다듬었습니다. 다른 그림과 음악은 코드로 만들었습니다.
 - 글꼴: [갈무리](https://github.com/quiple/galmuri) (Lee Minseo, SIL Open Font License 1.1, `licenses/Galmuri-OFL.md`)
+- 붓글씨 글꼴: 배달의민족 연성체 Yeon Sung (SIL Open Font License 1.1, `licenses/YeonSung-OFL.txt`)
 - 악기 소리: FluidR3 GM SoundFont (Frank Wen, MIT License, `licenses/FluidR3-MIT.txt`)

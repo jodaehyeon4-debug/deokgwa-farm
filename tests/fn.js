@@ -2,7 +2,7 @@
 await start({money:500,day:5});const R=await ev(async()=>{const o=[],ok=(n,c)=>o.push((c?'ok ':'나쁨 ')+n);const S=(s=.1)=>{for(let i=0;i<s*30;i++)step(.033)};const B=t=>{const _b=btn;let f=null;btn=(a,...r)=>{if(a===t)f=r[4];return _b(a,...r)};step(.033);btn=_b;return f};const K=c=>{dispatchEvent(new KeyboardEvent('keydown',{code:c}));dispatchEvent(new KeyboardEvent('keyup',{code:c}))};
 G.q=9;for(const k in G.npc)G.npc[k].met=1;S(1);
 // 저장 지우기 Esc
-save();toTitle();S();openUI&&B('지움')();S();K('Escape');S();ok('Esc로 저장이 지워지지 않음',!!store.getItem(SK+1)&&!UI.length);contGame(load(1));S(2);
+save();toTitle();S();openUI('slots');S();B('지우기')();S();K('Escape');S();K('Escape');S();ok('Esc로 저장이 지워지지 않음',!!store.getItem(SK+1)&&!UI.length);contGame(load(1));S(2);
 // 선물 창 Esc
 give('potato',3);G.sel=G.inv.findIndex(s=>s&&s.k==='potato');NS.halmeoni.hide=0;talkTo('halmeoni');S();const n0=count('potato');K('Escape');S();ok('Esc로 선물이 나가지 않음',count('potato')===n0&&!UI.length);
 // 꽉 찬 가방

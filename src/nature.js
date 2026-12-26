@@ -60,7 +60,7 @@ FLO.fern=(s,v)=>{const p=new Px(26,18),C=s===3?['#8a8a6a','#b4b490','#d8d8b8']:s
 FLO.stone=(s,v)=>{const p=new Px(18,12),R=P7(s===3?'#a8acba':'#908c94',.8).slice(1,7);p.ball(7,7,6,4,R).ball(13,8,3.6,2.8,R);if(s===3)p.h_(4,3,6,'#f8fbff').h_(3,4,8,'#f8fbff');else if(v%2)p.pts('#6a9a4c',4,5,5,4,6,5,4,6,7,4);p.outline('#544e5c',{nobot:1});return p};
 FLO.drift=(s,v)=>{const p=new Px(34,14);p.line(2,10,30,7,'#a08a74',4).line(2,8,30,5,'#d0bca4').line(3,12,30,10,'#7a6654').line(20,7,26,1,'#a08a74',2).ell(3,10,2,2.4,'#e0ccb0');if(v%2)p.line(9,8,6,3,'#a08a74',2);p.outline('#5a4a40',{nobot:1});return p};
 FLO.weedy=(s,v)=>{const p=new Px(20,10);for(let i=0;i<6;i++)p.line(2+i*3,8,4+i*2.4,2+(i*3+v)%4,i%2?'#3f6a40':'#5a8a4a',2);p.outline('#2c4a34',{nobot:1});return p};
-const FLSPR={},FLMAP={};const floS=(k,s,v)=>{const q=k+s+'|'+v;return FLSPR[q]||(FLSPR[q]=FLO[k](s,v).cv())};
+const FLSPR={},FLMAP={};const floS=(k,s,v)=>{const q=k+s+'|'+v;return FLSPR[q]||(FLSPR[q]=(p=>{grn6(p.d);return p.cv()})(FLO[k](s,v)))};
 // 어디에 무엇이 자라는지는 지도마다 늘 같다
 function floraOf(m,s){const id=m.id+s;if(FLMAP[id])return FLMAP[id];const L={},r=mulberry(m.seed*31+s*3+7),n=vnoise(m.seed+5),n2=vnoise(m.seed+88),no=new Set(),ban=(x,y,q)=>{for(let j=-q;j<=q;j++)for(let i=-q;i<=q;i++)no.add((x+i)+','+(y+j))};
   for(const k in m.spots)ban(m.spots[k][0],m.spots[k][1],1);for(const w of m.warps)for(let i=0;i<(w.w||1);i++)for(let j=0;j<(w.h||1);j++)ban(w.x+i,w.y+j,2);

@@ -1,0 +1,8 @@
+// 지도 여섯 곳을 계절마다 통째로 그려 작은 그림으로 줄인다. node t.mjs tools/minimap.js → assets/mini.json
+await start();const B={village:[208,137],campus:[236,142],farm:[148,117],forest:[158,126],river:[152,88],beach:[148,82]};const out={};
+for(const id in B)for(let s=0;s<4;s++){out[id+s]=(await p.evaluate(([id,s,[w,h]])=>{G.flags.barn=G.flags.coop=G.flags.green=1;const m=getMap(id),G0=bakeGround(m,s);for(const f of m.paint)f(G0.px,s);const c=document.createElement('canvas');c.width=m.w*16;c.height=m.h*16;const g=c.getContext('2d');g.drawImage(G0.px.cv(),0,0);const L=m.objs.slice().sort((a,b)=>(a.flat?-1e6:0)+(a.sy>0?a.sy:a.y)-((b.flat?-1e6:0)+(b.sy>0?b.sy:b.y)));for(const o of L){if(o.hidden)continue;let q;try{q=spr(lk(m,o),s,0)}catch(e){continue}g.drawImage(q,Math.round(o.a==='c'?o.x-q.width/2:o.x),Math.round(o.y-q.height))}
+  const W=c.width,H=c.height,d=g.getImageData(0,0,W,H).data,o=document.createElement('canvas');o.width=w;o.height=h;const q=o.getContext('2d'),I=q.createImageData(w,h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let r=0,gg=0,b=0,n=0;const x0=x*W/w|0,x1=(x+1)*W/w|0,y0=y*H/h|0,y1=(y+1)*H/h|0;for(let j=y0;j<y1;j++)for(let i=x0;i<x1;i++){const k=(j*W+i)*4;r+=d[k];gg+=d[k+1];b+=d[k+2];n++}const k=(y*w+x)*4,l=(r+gg+b)/3/n,f=v=>{v/=n;v=l+(v-l)*1.06;v=128+(v-128)*1.16;return Math.max(0,Math.min(255,Math.round(v/11)*11))};I.data[k]=f(r);I.data[k+1]=f(gg);I.data[k+2]=f(b);I.data[k+3]=255}
+  q.putImageData(I,0,0);return o.toDataURL('image/png').split(',')[1]},[id,s,B[id]]))}
+fs.writeFileSync('assets/mini.json',JSON.stringify(out));console.log('mini',JSON.stringify(out).length)
+// 그다음 python3 tools/minipal.py 로 색을 64가지로 묶어 용량을 줄인다
